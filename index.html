@@ -395,6 +395,206 @@ footer .backtop{color:#ffe0a6;border-color:#d8ad67}
  .story-number{margin-bottom:8px}
 }
 
+
+/* Three-event celebration layout */
+.event-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.event-grid{grid-template-columns:1fr}}
+
+/* Refined three-card celebration layout: consistent headers, spacing and equal visual weight. */
+.event-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+  margin-top:30px;
+}
+.event{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:430px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #d8b77f;
+  border-radius:13px;
+  background:#fffaf1;
+  text-align:center;
+  box-shadow:0 10px 26px rgba(91,55,25,.07);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.event:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(91,55,25,.11)}
+.event summary{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-rows:34px 2.5em 38px;
+  justify-items:center;
+  align-content:start;
+  align-items:center;
+  gap:12px;
+  min-height:190px;
+  padding:28px 16px 22px;
+  border-bottom:1px solid #ead5b3;
+  list-style:none;
+  cursor:pointer;
+}
+.event summary::-webkit-details-marker{display:none}
+.event summary::marker{content:""}
+.event .symbol{display:block;font-size:27px;line-height:1;color:#b88643}
+.event h3{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:2.5em;
+  max-width:100%;
+  margin:0;
+  color:var(--wine);
+  font-size:clamp(20px,2vw,24px);
+  line-height:1.22;
+  text-wrap:balance;
+}
+.event .event-tap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:0 17px;
+  border:1px solid #d9bd8b;
+  border-radius:30px;
+  background:#f8e8c9;
+  color:#762536;
+  font:600 10px Montserrat,sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.event-detail{
+  box-sizing:border-box;
+  flex:1;
+  min-height:185px;
+  padding:27px 18px 25px;
+  text-align:center;
+}
+.event-detail p{margin:0 0 12px;font-size:17px;line-height:1.5;color:var(--ink)}
+.event-detail p strong{color:var(--wine);font-size:17px}
+.event-detail small{
+  display:block;
+  margin-top:12px;
+  font:600 10px Montserrat,sans-serif;
+  letter-spacing:.12em;
+  line-height:1.5;
+  color:var(--muted);
+}
+.event[open]{border-color:#b98b4b;box-shadow:0 14px 30px rgba(91,55,25,.12);transform:translateY(-2px)}
+.event[open] summary{background:#fff6e7}
+.event[open] .event-tap{background:#762536;color:#fff0d6;border-color:#762536}
+@media(max-width:850px){
+ .event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .event-grid{grid-template-columns:1fr;gap:14px}
+ .event{min-height:0}
+ .event summary{min-height:168px;padding:22px 16px 18px}
+ .event-detail{min-height:140px;padding:22px 16px}
+}
+
+
+/* Compact accordion event cards: show only the header until a guest opens one. */
+.event-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:start;
+  margin-top:30px;
+}
+.event{
+  display:block;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #d8b77f;
+  border-radius:13px;
+  background:#fffaf1;
+  text-align:center;
+  box-shadow:0 8px 22px rgba(91,55,25,.07);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.event:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(91,55,25,.1)}
+.event summary{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-rows:30px 2.55em 36px;
+  justify-items:center;
+  align-content:center;
+  align-items:center;
+  gap:10px;
+  min-height:176px;
+  padding:20px 14px;
+  border:0;
+  list-style:none;
+  cursor:pointer;
+}
+.event summary::-webkit-details-marker{display:none}
+.event summary::marker{content:""}
+.event .symbol{display:block;font-size:26px;line-height:1;color:#b88643}
+.event h3{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:2.55em;
+  margin:0;
+  color:var(--wine);
+  font-size:clamp(20px,2vw,24px);
+  line-height:1.18;
+  text-align:center;
+}
+.event .event-tap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:35px;
+  padding:0 16px;
+  border:1px solid #d9bd8b;
+  border-radius:30px;
+  background:#f8e8c9;
+  color:#762536;
+  font:600 10px Montserrat,sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.event .event-detail{
+  display:none;
+  min-height:0;
+  padding:18px 16px 20px;
+  border-top:1px solid #ead5b3;
+  text-align:center;
+}
+.event[open] .event-detail{display:block}
+.event-detail p{margin:0 0 9px;font-size:16px;line-height:1.45;color:var(--ink)}
+.event-detail p strong{color:var(--wine);font-size:16px}
+.event-detail small{
+  display:block;
+  margin-top:10px;
+  font:600 10px Montserrat,sans-serif;
+  letter-spacing:.12em;
+  line-height:1.5;
+  color:var(--muted);
+}
+.event[open]{border-color:#b98b4b;box-shadow:0 12px 26px rgba(91,55,25,.11)}
+.event[open] summary{background:#fff6e7;border-bottom:1px solid #ead5b3}
+.event[open] .event-tap{background:#762536;color:#fff0d6;border-color:#762536}
+@media(max-width:850px){
+ .event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .event-grid{grid-template-columns:1fr;gap:13px}
+ .event summary{min-height:154px;padding:17px 14px}
+ .event-detail{padding:16px 14px 18px}
+}
+
 </style>
 
 <style>
@@ -512,16 +712,17 @@ footer .backtop{color:#ffe0a6;border-color:#d8ad67}
 
 
 <section class="paper reveal-up gated-content" id="celebrations">
- <div class="section-label">The celebrations</div><h2 class="section-title">Two Celebrations. One Beautiful Beginning.</h2><div class="divider"></div>
- <p class="blessing small-intro">A joyful Haldi morning, followed by the wedding celebration the next day.</p>
+ <div class="section-label">The celebrations</div><h2 class="section-title">Three Celebrations. One Beautiful Beginning.</h2><div class="divider"></div>
+ <p class="blessing small-intro">A day of family traditions and blessings, followed by our wedding celebration the next day.</p>
  <div class="event-grid">
-  <details class="event"><summary><span class="symbol">✿</span><h3>Haldi Ceremony</h3><span class="event-tap">Tap to open +</span></summary><div class="event-detail"><p><strong>Tuesday, 26 January 2027</strong></p><p>8:00 AM – 12:00 PM</p><small>AT THE FAMILY RESIDENCE</small></div></details>
-  <details class="event"><summary><span class="symbol">❖</span><h3>Wedding Ceremony</h3><span class="event-tap">Tap to open +</span></summary><div class="event-detail"><p><strong>Wednesday, 27 January 2027</strong></p><p>11:30 AM · Wedding Muhurat</p><small>BRAHMANDNAYAK LAWNS</small></div></details>
+  <details class="event"><summary><span class="symbol">✿</span><h3>Haldi<br>Ceremony</h3><span class="event-tap">Tap to open +</span></summary><div class="event-detail"><p><strong>Tuesday, 26 January 2027</strong></p><p>10:00 AM – 12:00 PM</p><small>AT THE FAMILY RESIDENCE</small></div></details>
+  <details class="event"><summary><span class="symbol">❖</span><h3>Nanmukh<br>Ceremony</h3><span class="event-tap">Tap to open +</span></summary><div class="event-detail"><p><strong>Tuesday, 26 January 2027</strong></p><p>1:00 PM onwards</p><small>AT THE FAMILY RESIDENCE</small></div></details>
+  <details class="event"><summary><span class="symbol">✧</span><h3>Wedding<br>Ceremony</h3><span class="event-tap">Tap to open +</span></summary><div class="event-detail"><p><strong>Wednesday, 27 January 2027</strong></p><p>11:30 AM · Wedding Muhurat</p><small>BRAHMANDNAYAK LAWNS</small></div></details>
  </div>
 </section>
 <section class="paper reveal-up gated-content" id="venues">
  <div class="section-label">Find your way</div><h2 class="section-title">Where We Celebrate</h2><div class="divider"></div>
- <div class="venue-grid"><div class="venue"><div class="venue-icon">⌖</div><h3>Wedding Venue</h3><p><strong>Brahmandnayak Lawns</strong><br>Shegaon Road, near Siddhivinayak Technical Campus College, Jaipur Lande, Khamgaon, Maharashtra 444303.</p><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Brahmandnayak+Lawns+Khamgaon+Maharashtra+444303">Get directions ↗</a></div><div class="venue"><div class="venue-icon">⌂</div><h3>Family Residence</h3><p>Shri. Anil Shriram Satav<br>Ram Wadi, Nandura Road, Malkapur 443101.</p><p class="venue-note">The Haldi ceremony will be held here.</p></div></div>
+ <div class="venue-grid"><div class="venue"><div class="venue-icon">⌖</div><h3>Wedding Venue</h3><p><strong>Brahmandnayak Lawns</strong><br>Shegaon Road, near Siddhivinayak Technical Campus College, Jaipur Lande, Khamgaon, Maharashtra 444303.</p><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Brahmandnayak+Lawns+Khamgaon+Maharashtra+444303">Get directions ↗</a></div><div class="venue"><div class="venue-icon">⌂</div><h3>Family Residence</h3><p>Shri. Anil Shriram Satav<br>Ram Wadi, Nandura Road, Malkapur 443101.</p><p class="venue-note">The Haldi and Nanmukh ceremonies will be held here.</p></div></div>
 </section>
 <section class="paper closing reveal-up gated-content" id="closing"><div class="section-label">A note to our loved ones</div><h2 class="section-title">Your presence means everything</h2><div class="divider"></div><p class="blessing">As two families come together and a new journey begins, we would be delighted to celebrate this beautiful occasion with you. Join us, share in our happiness, and make memories that stay with us forever.</p><div class="script closing-script">With love</div><div class="couple-name closing-names">Rushabh &amp; Poonam</div><button class="enter calendar-btn" onclick="addCalendar()">Add to Calendar</button></section>
 </main>
